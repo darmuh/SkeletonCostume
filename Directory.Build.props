@@ -1,0 +1,36 @@
+<Project>
+
+  <!-- Import our shared user configuration file -->
+  <Import
+    Project="$(SolutionRoot)Config.Build.user.props"
+    Condition="Exists('$(SolutionRoot)Config.Build.user.props')"
+  />
+
+  <!-- Primary configuration for the project -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))=./</PathMap>
+  </PropertyGroup>
+	
+  <ItemGroup>
+    <Folder Include="pics\" />
+  </ItemGroup>
+
+  <!-- Custom props -->
+  <PropertyGroup>
+    <SolutionRoot>$(MSBuildThisFileDirectory)</SolutionRoot>
+    <PathBeforeSteam Condition="'$([MSBuild]::IsOSUnixLike())' == 'true'">$(HOME)/.local/share/</PathBeforeSteam>
+    <PathBeforeSteam Condition="'$([MSBuild]::IsOSUnixLike())' != 'true'">$(MSBuildProgramFiles32)/</PathBeforeSteam>
+    <YAPYAPGameRootDir Condition="$(YAPYAPGameRootDir) == ''">$(PathBeforeSteam)Steam/steamapps/common/YAPYAP/</YAPYAPGameRootDir>
+    <YAPYAPPluginsDir Condition="$(YAPYAPPluginsDir) == ''">$(YAPYAPGameRootDir)/BepInEx/plugins/</YAPYAPPluginsDir>
+    <ManagedDir>$(YAPYAPGameRootDir)/yapyap_Data/Managed/</ManagedDir>
+  </PropertyGroup>
+
+</Project>
