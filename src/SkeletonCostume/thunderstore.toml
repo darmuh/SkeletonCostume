@@ -5,14 +5,16 @@ schemaVersion = "0.0.1"
 repository = "https://thunderstore.io"
 
 [package]
-namespace = "TODO: Fill in your Thunderstore team name here"
+namespace = "darmuh"
 name = "SkeletonCostume"
-description = "TODO: Fill in short mod description."
-websiteUrl = "" # TODO: Add a link to your mod repository here (optional)
+description = "Adds the in-game skeleton model as a color you can pick to wear"
+websiteUrl = "https://github.com/darmuh/SkeletonCostume"
 containsNsfwContent = false
 
 [package.dependencies]
 BepInEx-BepInExPack = "5.4.2304"
+darmuh-MirrorPlumber = "0.2.1"
+darmuh-YapLocalizer = "0.1.2"
 
 [build]
 icon = "../../icon.png"
@@ -41,4 +43,4 @@ communities = [ "yapyap", ]
 [publish.categories]
 # See categories at:
 # https://thunderstore.io/api/experimental/community/yapyap/category/
-yapyap = [ "mods", ]
+yapyap = [ "mods", "robes", "all", ]

@@ -5,6 +5,7 @@
     <!-- <YAPYAPGameRootDir></YAPYAPGameRootDir> -->
     <!-- Set if your BepInEx/plugins/ directory isn't in the game files. -->
     <!-- <YAPYAPPluginsDir></YAPYAPPluginsDir> -->
+	<!-- <TS_API_TOKEN></TS_API_TOKEN> -->
   </PropertyGroup>
 
   <Target Name="DeployFiles" AfterTargets="Build">
