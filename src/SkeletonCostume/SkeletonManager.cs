@@ -21,7 +21,7 @@ internal class SkeletonManager : NetworkBehaviour
 
         SetClientSkeleton.Create(typeof(SkeletonManager), nameof(SetSkeleton), PlumberBase.NetType.ClientRpc);
         SetClientSkeleton.SetRpcIncludeOwner(true); //need this because it's default disabled
-        SetClientSkeleton.AddListener(UpdateClient);
+        SetClientSkeleton.SetListener(UpdateClient);
 
         ConnectedPawn.PawnMaterial.OnCostumeIndexChangedAction += CostumeChange;
     }

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using BepInEx;
@@ -14,8 +15,8 @@ namespace SkeletonCostume
 {
     [BepInAutoPlugin]
     [BepInDependency("com.github.darmuh.yaplocalizer", "0.1.2")]
-    [BepInDependency("com.github.darmuh.MirrorPlumber", "0.2.1")]
-    public partial class Plugin : BaseUnityPlugin
+    [BepInDependency("com.github.darmuh.MirrorPlumber", "0.3.0")]
+    internal partial class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log { get; private set; } = null!;
         internal static CostumeLibrarySO.Costume? Skeleton = null!;
@@ -39,7 +40,14 @@ namespace SkeletonCostume
                 .SetLocalization(SystemLanguage.Japanese, "スケルトンモデル")
                 .SetLocalization(SystemLanguage.Portuguese, "Modelo de esqueleto")
                 .SetLocalization(SystemLanguage.ChineseSimplified, "骨骼模型")
-                .SetLocalization(SystemLanguage.ChineseTraditional, "骨骼模型");
+                .SetLocalization(SystemLanguage.ChineseTraditional, "骨骼模型")
+                .SetLocalization(SystemLanguage.French, "Modèle de squelette")
+                .SetLocalization(SystemLanguage.German, "Skelettmodell")
+                .SetLocalization(SystemLanguage.Polish, "Model szkieletu")
+                .SetLocalization(SystemLanguage.Italian, "Modello di scheletro")
+                .SetLocalization(SystemLanguage.Korean, "골격 모형")
+                .SetLocalization(SystemLanguage.Spanish, "Modelo de esqueleto")
+                .SetLocalization(SystemLanguage.Turkish, "İskelet Modeli");
         }
 
         [HarmonyPatch(typeof(PawnMaterial), nameof(PawnMaterial.Awake))]
