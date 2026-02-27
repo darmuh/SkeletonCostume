@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
-using Mirror;
 using MirrorPlumber;
 using UnityEngine;
 using YapLocalizer;
@@ -14,8 +12,8 @@ using YAPYAP;
 namespace SkeletonCostume
 {
     [BepInAutoPlugin]
-    [BepInDependency("com.github.darmuh.yaplocalizer", "0.1.2")]
-    [BepInDependency("com.github.darmuh.MirrorPlumber", "0.3.0")]
+    [BepInDependency("com.github.darmuh.yaplocalizer", "0.1.3")]
+    [BepInDependency("com.github.darmuh.MirrorPlumber", "0.3.1")]
     internal partial class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log { get; private set; } = null!;
@@ -26,7 +24,7 @@ namespace SkeletonCostume
         {
             Log = Logger;
 
-            Log.LogInfo($"Plugin {Name} is loaded!");
+            Log.LogInfo($"Plugin {Name} is loaded with version {Version}!");
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly());
             BehaviourAdder addClassToPrefab = new();
             addClassToPrefab.AddToPlayerPrefab<SkeletonManager>();
@@ -62,7 +60,6 @@ namespace SkeletonCostume
                 List<PawnMaterial.CostumePropertyData> copy = __instance.costumeLibrary.costumes[0].properties;
                 Skeleton = new()
                 {
-                    costumeName = "Skeleton Model",
                     costumeUIColor = Color.gray,
                     localisationKey = SkeletonTextKey,
                     properties = copy
@@ -71,6 +68,10 @@ namespace SkeletonCostume
                 List<CostumeLibrarySO.Costume> costumes = [.. __instance.costumeLibrary.costumes];
                 costumes.Add(Skeleton);
                 __instance.costumeLibrary.costumes = [.. costumes];
+
+                //for whatever reason the below method is called before PawnMaterial Awake which causes our added costume to not populate
+                //luckily we can just re-run the method to get our option added
+                UIManager.Instance.uiSettings.PopulateCostumeDropdown();
             }
         }
     }

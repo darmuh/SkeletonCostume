@@ -14,7 +14,7 @@
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
     <PackageReference Include="Hamunii.BepInEx.AutoPlugin" Version="2.1.*" PrivateAssets="all" />
     <PackageReference Include="PolySharp" Version="1.15.0" PrivateAssets="all" />
-    <PackageReference Include="darmuh-MirrorPlumber" Version="0.3.*" />
+    <PackageReference Include="darmuh-MirrorPlumber" Version="0.3.1" />
 	<PackageReference Include="darmuh-YapLocalizer" Version="0.1.2" />
   </ItemGroup>
 

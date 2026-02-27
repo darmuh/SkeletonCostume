@@ -4,6 +4,6 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>com.github.darmuh.SkeletonCostume</AssemblyName>
     <AssemblyTitle>SkeletonCostume</AssemblyTitle>
-    <Version>0.1.1</Version>
+    <Version>0.1.3</Version>
   </PropertyGroup>
 </Project>
